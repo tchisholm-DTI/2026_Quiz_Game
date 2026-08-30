@@ -173,9 +173,9 @@ while questions_asked < num_questions:
     # always a whole number
     else:
         # Decide on the answer first by generating a random number
-        answer = random.randint(1,12)
+        answer = random.randint(1, 12)
         # Generate a second number
-        num_two = random.randint(1,12)
+        num_two = random.randint(1, 12)
         # Create the question using num_one as the dividend
         # and the answer as the divisor
         num_one = answer * num_two
@@ -200,15 +200,17 @@ while questions_asked < num_questions:
 
     # Compare the user answer with the right answer
     if user_answer == result:
-        feedback = "👏Your answer is correct👏"
+        right_wrong = "Correct"
+        feedback = f"{questions} 🟰 {result}. ✅ "
         # Add a point to the score
         correct_questions += 1
     else:
-        feedback = "💣Your answer is incorrect💣"
+        right_wrong = "Incorrect"
+        feedback = f"{questions} 🟰 {user_answer}. ❌ The correct answer is {result}."
         incorrect_questions += 1
 
     # Print feedback to user
-    print(feedback)
+    print(right_wrong)
 
     questions_asked += 1
 
